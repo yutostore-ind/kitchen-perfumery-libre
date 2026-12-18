@@ -22,6 +22,18 @@ function validate(text: string): void {
   if (text.length < 1 || text.length > MAX_ENTRY_CHARS) {
     throw new Error(`entry must be 1-${MAX_ENTRY_CHARS} characters, got ${text.length}`);
   }
+  const notes = [
+    "lavender", "mandarin", "blackcurrant", "petitgrain", "orange blossom",
+    "jasmine", "musk", "vanilla", "cedar", "ambergris",
+  ];
+  for (const note of notes) {
+    if (!text.includes(note)) {
+      throw new Error(`entry must name the ${note} note with its grams`);
+    }
+  }
+  if (!text.includes("Patch-test")) {
+    throw new Error("entry must carry a clear patch-test safety note");
+  }
 }
 
 validate(entry);
